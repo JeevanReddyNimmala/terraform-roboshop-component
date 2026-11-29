@@ -40,7 +40,7 @@ provisioner "remote-exec" {
 resource "aws_ec2_instance_state" "main" {
   instance_id = aws_instance.main.id
   state       = "stopped"
-  depends_on = [terraform_data.bootstrap]
+  depends_on = [terraform_data.main]
 }
 
 resource "aws_ami_from_instance" "main" {
