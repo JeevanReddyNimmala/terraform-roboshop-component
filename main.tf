@@ -51,7 +51,7 @@ resource "aws_ami_from_instance" "main" {
   tags = merge(
     local.common_tags,
     {
-        Name = "${local.common_name}-${var.component}-${var.app_version}-${aws_instance.catalogue.id}"
+        Name = "${local.common_name}-${var.component}-${var.app_version}-${aws_instance.main.id}"
     }
   )
 }
